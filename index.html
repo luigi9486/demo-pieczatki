@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pieczątki Express – Wyrób i serwis pieczątek</title>
+    <meta name="description" content="Szybki wyrób pieczątek firmowych, imiennych, datowników i stempli. Serwis automatów, wymiana poduszek i tuszu.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="main-header"></header>
+
+    <!-- SLAJDER -->
+    <section class="slider-section">
+        <div class="slider-wrapper" id="sliderWrapper">
+            <button class="slider-btn prev-btn" onclick="changeSlide(-1)" aria-label="Poprzedni slajd">&#10094;</button>
+            <button class="slider-btn next-btn" onclick="changeSlide(1)" aria-label="Następny slajd">&#10095;</button>
+
+            <div class="slider-container" id="sliderContainer">
+                <!-- Slajd 1 -->
+                <div class="slide">
+                    <img class="slider-img"
+                         src="s1.jpg"
+                         alt="Wyrób pieczątek firmowych i imiennych"
+                         onerror="this.outerHTML='<div class=\'no-image\'>Zdjęcie 1 (s1.jpg)</div>';">
+                    <div class="hero-overlay">
+                        <p class="hero-subtitle">Pieczątki firmowe i imienne – realizacja nawet w 24h</p>
+                    </div>
+                </div>
+
+                <!-- Slajd 2 -->
+                <div class="slide">
+                    <img class="slider-img"
+                         src="s2.jpg"
+                         alt="Automaty samotuszujące i datowniki"
+                         onerror="this.outerHTML='<div class=\'no-image\'>Zdjęcie 2 (s2.jpg)</div>';">
+                    <div class="hero-overlay">
+                        <p class="hero-subtitle">Automaty samotuszujące, datowniki i numerator</p>
+                    </div>
+                </div>
+
+                <!-- Slajd 3 -->
+                <div class="slide">
+                    <img class="slider-img"
+                         src="s3.jpg"
+                         alt="Serwis i wymiana poduszek tuszujących"
+                         onerror="this.outerHTML='<div class=\'no-image\'>Zdjęcie 3 (s3.jpg)</div>';">
+                    <div class="hero-overlay">
+                        <p class="hero-subtitle">Serwis pieczątek – wymiana gumki i tuszu od ręki</p>
+                    </div>
+                </div>
+
+                <!-- Slajd 4 -->
+                <div class="slide">
+                    <img class="slider-img"
+                         src="s4.jpg"
+                         alt="Projekt i grawer laserowy gumki"
+                         onerror="this.outerHTML='<div class=\'no-image\'>Zdjęcie 4 (s4.jpg)</div>';">
+                    <div class="hero-overlay">
+                        <p class="hero-subtitle">Precyzyjny grawer laserowy na trwałej gumie</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dots-container" id="dotsContainer"></div>
+    </section>
+
+    <!-- UKŁAD DWUKOLUMNOWY -->
+    <main>
+        <!-- SEKCJA GŁÓWNA (LEWA KOLUMNA) -->
+        <div class="main-content">
+
+            <!-- KARTA: DYNAMICZNE AKTUALNOŚCI / PROMOCJE Z GOOGLE SHEETS -->
+            <div class="card" id="komunikaty" style="display: none; border-left: 4px solid var(--accent-gold); background: rgba(214, 158, 46, 0.08);">
+            </div>
+
+            <!-- KARTA: OFERTA -->
+            <div class="card" id="oferta">
+                <div class="card-icon">🖨️</div>
+                <h2>Nasza oferta</h2>
+                <p>Wykonujemy pieczątki dla firm, urzędów, lekarzy i osób prywatnych. Każde zamówienie przygotowujemy z prostym projektem do akceptacji przed grawerowaniem.</p>
+                <ul style="margin: 0.8rem 0 0 1.2rem; line-height: 1.7;">
+                    <li>Pieczątki firmowe (automaty standardowe i kieszonkowe)</li>
+                    <li>Pieczątki imienne, lekarskie i księgowe</li>
+                    <li>Datowniki, numeratory i stemple drewniane</li>
+                    <li>Serwis: wymiana gumki, poduszki tuszującej i uzupełnianie tuszu</li>
+                </ul>
+                <div style="margin-top: 1rem; padding-top: 0.8rem; border-top: 1px dashed rgba(214, 158, 46, 0.25);">
+                    <a href="oferta.html" style="color: var(--accent-gold); text-decoration: none; font-weight: 600; font-size: 0.95rem; display: inline-block;">
+                        Zobacz pełny katalog i cennik &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- KARTA: SKRÓTY DO PODSTRON -->
+            <div class="card" id="skroty-podstron">
+                <div class="card-icon">🔗</div>
+                <h2>Na skróty</h2>
+
+                <div style="margin-bottom: 0.8rem;">
+                    <a href="realizacje.html" style="color: var(--accent-gold); text-decoration: none; font-weight: 600; font-size: 1rem; display: inline-block;">
+                        📸 Galeria realizacji &rarr;
+                    </a>
+                </div>
+
+                <div style="margin-bottom: 0.8rem;">
+                    <a href="aktualnosci.html" style="color: var(--accent-gold); text-decoration: none; font-weight: 600; font-size: 1rem; display: inline-block;">
+                        📰 Aktualności i promocje &rarr;
+                    </a>
+                </div>
+
+                <div style="margin-bottom: 0.8rem;">
+                    <a href="kontakt.html" style="color: var(--accent-gold); text-decoration: none; font-weight: 600; font-size: 1rem; display: inline-block;">
+                        ✉️ Formularz zamówienia i kontakt &rarr;
+                    </a>
+                </div>
+
+                <div style="padding-top: 0.6rem; border-top: 1px dashed rgba(214, 158, 46, 0.25);">
+                    <a href="polityka-prywatnosci.html" style="color: var(--accent-gold); text-decoration: none; font-weight: 600; font-size: 0.95rem; display: inline-block;">
+                        ⚖️ Polityka prywatności &rarr;
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SIDEBAR (PRAWA KOLUMNA) -->
+        <aside class="sidebar">
+            <!-- SIDEBAR: GODZINY OTWARCIA I KONTAKT -->
+            <div class="card" id="kontakt">
+                <div class="card-icon">📍</div>
+                <h2>Kontakt i godziny otwarcia</h2>
+
+                <div class="location-group">
+                    <div class="location-title">Punkt obsługi</div>
+                    <p>ul. Przykładowa 12</p>
+                    <p>00-000 Warszawa</p>
+                </div>
+
+                <div class="location-group">
+                    <p><strong>Poniedziałek – Piątek:</strong> 9:00 – 17:00</p>
+                    <p><strong>Sobota:</strong> 9:00 – 13:00</p>
+                </div>
+
+                <div style="margin-top: 0.8rem;">
+                    <p><strong>Tel.:</strong> 123 456 789</p>
+                    <p><strong>E-mail:</strong> <a href="mailto:kontakt@twojafirma-demo.pl" style="color: var(--accent-gold); text-decoration: underline;">kontakt@twojafirma-demo.pl</a></p>
+                </div>
+
+                <div style="margin-top: 1rem; padding-top: 0.8rem; border-top: 1px dashed rgba(214, 158, 46, 0.25);">
+                    <a href="kontakt.html" style="color: var(--accent-gold); text-decoration: none; font-weight: 600; font-size: 0.9rem; display: inline-block;">
+                        Wyślij zapytanie online &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- SIDEBAR: SZYBKI SERWIS -->
+            <div class="card" id="serwis">
+                <div class="card-icon">🛠️</div>
+                <h2>Serwis od ręki</h2>
+                <p>Masz stary automat ze startą gumką lub słabym odbiciem? Nie musisz kupować nowej obudowy – wymienimy wkład lub samą treść w kilka minut.</p>
+            </div>
+
+            <!-- SIDEBAR: O DEMO -->
+            <div class="card" id="o-stronie">
+                <div class="card-icon">💻</div>
+                <h2>Wersja demonstracyjna</h2>
+                <p>To przykładowa strona firmy usługowej zbudowana w lekkim HTML5, CSS3 i Vanilla JS. Moduł aktualności i promocji jest zasilany bezpośrednio z Google Sheets – bez ciężkiego CMS-a.</p>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Stopka -->
+    <footer id="main-footer"></footer>
+
+    <script>
+        /* LOGIKA SLAJDERA */
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const sliderContainer = document.getElementById('sliderContainer');
+        const sliderWrapper = document.getElementById('sliderWrapper');
+        const dotsContainer = document.getElementById('dotsContainer');
+
+        slides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(index));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.dot');
+
+        function updateSlider() {
+            if (slides.length === 0) return;
+
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (dots[index]) dots[index].classList.remove('active');
+            });
+
+            slides[currentSlide].classList.add('active');
+            if (dots[currentSlide]) dots[currentSlide].classList.add('active');
+
+            const slideWidth = slides[0].offsetWidth;
+            const wrapperWidth = sliderWrapper.offsetWidth;
+            const gap = 15;
+
+            const centerOffset = (wrapperWidth - slideWidth) / 2;
+            const offset = (currentSlide * (slideWidth + gap)) - centerOffset;
+
+            sliderContainer.style.transform = `translateX(${-offset}px)`;
+        }
+
+        function showSlide(index) {
+            if (index >= slides.length) currentSlide = 0;
+            else if (index < 0) currentSlide = slides.length - 1;
+            else currentSlide = index;
+            updateSlider();
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+
+        let autoSlide = setInterval(() => changeSlide(1), 5000);
+
+        document.querySelectorAll('.slider-btn, .dot').forEach(btn => {
+            btn.addEventListener('click', () => {
+                clearInterval(autoSlide);
+                autoSlide = setInterval(() => changeSlide(1), 5000);
+            });
+        });
+
+        window.addEventListener('resize', updateSlider);
+        setTimeout(updateSlider, 100);
+
+        /* POBIERANIE AKTUALNOŚCI Z GOOGLE SHEETS (CYKLICZNE DD.MM + REVERSE) */
+        const SPREADSHEET_ID = '17ptG9fYwm4xMSg7AHKZ8FF3DoAQz7v7yO2PV3Tof3W0';
+        const SHEET_NAME = 'aktualnosci';
+
+        document.addEventListener("DOMContentLoaded", function () {
+            ladujAktualnosci();
+        });
+
+        async function ladujAktualnosci() {
+            const container = document.getElementById("komunikaty");
+            if (!container) return;
+
+            try {
+                const url = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`;
+                const response = await fetch(url);
+                const text = await response.text();
+                const jsonText = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
+                const data = JSON.parse(jsonText);
+
+                const rows = data.table.rows;
+                if (!rows || rows.length <= 1) {
+                    container.style.display = "none";
+                    return;
+                }
+
+                const dzisiaj = new Date();
+                const dzisiajNorm = new Date(2000, dzisiaj.getMonth(), dzisiaj.getDate());
+
+                function parseSheetDateNormalized(cell) {
+                    if (!cell || cell.v === null || cell.v === undefined) return null;
+
+                    let raw = cell.v;
+                    let formatted = cell.f ? cell.f : '';
+                    let d = null;
+
+                    if (typeof raw === 'string' && raw.startsWith('Date(')) {
+                        const p = raw.match(/\d+/g);
+                        if (p && p.length >= 3) {
+                            d = new Date(2000, parseInt(p[1], 10), parseInt(p[2], 10));
+                        }
+                    } else {
+                        const strVal = formatted || String(raw);
+                        const dotParts = strVal.trim().match(/^(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?/);
+
+                        if (dotParts) {
+                            const day = parseInt(dotParts[1], 10);
+                            const month = parseInt(dotParts[2], 10) - 1;
+                            d = new Date(2000, month, day);
+                        } else {
+                            d = new Date(raw);
+                            if (!isNaN(d.getTime())) {
+                                d.setFullYear(2000);
+                            } else if (formatted) {
+                                d = new Date(formatted);
+                                if (!isNaN(d.getTime())) {
+                                    d.setFullYear(2000);
+                                }
+                            }
+                        }
+                    }
+
+                    return (d && !isNaN(d.getTime())) ? d : null;
+                }
+
+                const wiersze = rows.slice(1).map(r => ({
+                    tytul: r.c[0] ? (r.c[0].f || r.c[0].v || '') : '',
+                    tresc: r.c[1] ? (r.c[1].f || r.c[1].v || '') : '',
+                    ikona: r.c[2] ? (r.c[2].f || r.c[2].v || '📌') : '📌',
+                    dataOdCell: r.c[3] || null,
+                    dataDoCell: r.c[4] || null
+                })).filter(item => {
+                    if (!item.tytul && !item.tresc) return false;
+
+                    const dOd = parseSheetDateNormalized(item.dataOdCell);
+                    const dDo = parseSheetDateNormalized(item.dataDoCell);
+
+                    let odKiedyOK = true;
+                    let doKiedyOK = true;
+
+                    if (dOd && dDo) {
+                        if (dDo < dOd) {
+                            odKiedyOK = (dzisiajNorm >= dOd || dzisiajNorm <= dDo);
+                            doKiedyOK = true;
+                        } else {
+                            odKiedyOK = dzisiajNorm >= dOd;
+                            doKiedyOK = dzisiajNorm <= dDo;
+                        }
+                    } else {
+                        if (dOd) odKiedyOK = dzisiajNorm >= dOd;
+                        if (dDo) doKiedyOK = dzisiajNorm <= dDo;
+                    }
+
+                    return odKiedyOK && doKiedyOK;
+                }).reverse();
+
+                if (wiersze.length === 0) {
+                    container.style.display = "none";
+                    return;
+                }
+
+                container.innerHTML = wiersze.map((k, index) => `
+                    <div style="${index > 0 ? 'margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed rgba(214, 158, 46, 0.3);' : ''}">
+                        <details ${index === 0 ? 'open' : ''} style="cursor: pointer;">
+                            <summary style="font-size: 1.1rem; font-weight: 600; color: var(--accent-gold); display: flex; align-items: center; gap: 0.5rem; list-style: none;">
+                                <span style="font-size: 1.2rem;">${k.ikona}</span>
+                                <span style="flex-grow: 1;">${k.tytul}</span>
+                                <span style="font-size: 0.9rem; opacity: 0.7;">▼</span>
+                            </summary>
+                            <div class="komunikat-tresc" style="margin-top: 0.6rem; font-size: 1rem; line-height: 1.6; color: inherit; cursor: default;">
+                                ${k.tresc}
+                            </div>
+                        </details>
+                    </div>
+                `).join('');
+
+                container.style.display = "block";
+            } catch (error) {
+                console.error("Błąd pobierania aktualności:", error);
+                container.style.display = "none";
+            }
+        }
+    </script>
+
+    <script src="nav.js"></script>
+</body>
+</html>
