@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aktualności – Pieczątki Express</title>
-    <meta name="description" content="Aktualne promocje i komunikaty z arkusza Google Sheets.">
+    <title>Kontakt i zamówienie – Pieczątki Express</title>
+    <meta name="description" content="Wyślij zapytanie lub zamów pieczątkę online.">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -13,63 +13,43 @@
 
     <main>
         <div class="main-content">
-            <div class="card" id="komunikaty" style="display: none; border-left: 4px solid var(--accent-gold);"></div>
-
-            <div class="card">
-                <div class="card-icon">📰</div>
-                <h1>Aktualności i promocje</h1>
-                <p>Wpisy powyżej są pobierane na żywo z zakładki <code>aktualnosci</code> w Google Sheets. Jeśli nie widać żadnego wpisu, sprawdź daty <code>Data_OD</code> / <code>Data_DO</code> lub treść arkusza.</p>
+            <div class="card" id="zamow">
+                <div class="card-icon">✉️</div>
+                <h1>Zamówienie / kontakt</h1>
+                <p>Wersja demonstracyjna formularza (bez wysyłki na serwer – podgląd UX dla klienta).</p>
+                <form onsubmit="event.preventDefault(); document.getElementById('formStatus').textContent = 'Zapisano podgląd zapytania (tryb demo).';" style="display: grid; gap: 0.8rem; margin-top: 1rem;">
+                    <label>
+                        Imię i nazwisko / firma
+                        <input type="text" required placeholder="Jan Kowalski / Firma Sp. z o.o." style="width: 100%; padding: 0.6rem; margin-top: 0.25rem;">
+                    </label>
+                    <label>
+                        E-mail lub telefon
+                        <input type="text" required placeholder="kontakt@twojafirma-demo.pl" style="width: 100%; padding: 0.6rem; margin-top: 0.25rem;">
+                    </label>
+                    <label>
+                        Treść pieczątki / uwagi
+                        <textarea rows="4" required placeholder="Np. automat firmowy, NIP, adres..." style="width: 100%; padding: 0.6rem; margin-top: 0.25rem;"></textarea>
+                    </label>
+                    <button type="submit" style="padding: 0.7rem 1.2rem; cursor: pointer; font-weight: 600;">
+                        Wyślij zapytanie (demo)
+                    </button>
+                    <p id="formStatus" style="color: var(--accent-gold); font-weight: 600; margin: 0;"></p>
+                </form>
             </div>
         </div>
 
         <aside class="sidebar">
             <div class="card">
-                <div class="card-icon">↩️</div>
-                <h2>Strona główna</h2>
-                <p>Pełny skrót oferty i slajder znajdziesz na stronie startowej.</p>
-                <a href="index.html" style="color: var(--accent-gold); font-weight: 600; text-decoration: none;">
-                    Wróć na Start &rarr;
-                </a>
+                <div class="card-icon">📍</div>
+                <h2>Dane punktu</h2>
+                <p>ul. Przykładowa 12, 00-000 Warszawa</p>
+                <p>Pn–Pt: 9:00–17:00, Sob: 9:00–13:00</p>
+                <p>Tel.: 123 456 789</p>
             </div>
         </aside>
     </main>
 
     <footer id="main-footer"></footer>
     <script src="nav.js"></script>
-    <script>
-        const SPREADSHEET_ID = '17ptG9fYwm4xMSg7AHKZ8FF3DoAQz7v7yO2PV3Tof3W0';
-        const SHEET_NAME = 'aktualnosci';
-
-        document.addEventListener('DOMContentLoaded', async () => {
-            const container = document.getElementById('komunikaty');
-            if (!container) return;
-            try {
-                const url = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`;
-                const res = await fetch(url);
-                const txt = await res.text();
-                const data = JSON.parse(txt.substring(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
-                const rows = (data.table.rows || []).slice(1);
-                const items = rows
-                    .map(r => ({
-                        tytul: r.c[0]?.f || r.c[0]?.v || '',
-                        tresc: r.c[1]?.f || r.c[1]?.v || '',
-                        ikona: r.c[2]?.f || r.c[2]?.v || '📌'
-                    }))
-                    .filter(x => x.tytul || x.tresc)
-                    .reverse();
-
-                if (!items.length) return;
-                container.innerHTML = items.map((k, i) => `
-                    <div style="${i > 0 ? 'margin-top:1rem;padding-top:1rem;border-top:1px dashed rgba(214,158,46,0.3);' : ''}">
-                        <div style="font-weight:600;color:var(--accent-gold);">${k.ikona} ${k.tytul}</div>
-                        <div style="margin-top:0.4rem;line-height:1.6;">${k.tresc}</div>
-                    </div>
-                `).join('');
-                container.style.display = 'block';
-            } catch (e) {
-                console.error('Błąd ładowania aktualności:', e);
-            }
-        });
-    </script>
 </body>
 </html>
