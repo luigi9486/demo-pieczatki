@@ -1,33 +1,21 @@
-/**
- * Sprawdza, czy w danym miesiącu panuje pora nocna (orientacyjny harmonogram).
- */
-function isNightTime() {
-    const now = new Date();
-    const month = now.getMonth(); // 0 = Styczeń, 11 = Grudzień
-    const currentHour = now.getHours() + (now.getMinutes() / 60);
+function safeStorageGet(storage, key) {
+    try {
+        return storage.getItem(key);
+    } catch (_) {
+        return null;
+    }
+}
 
-    // Tabela: [wschód słońca, zachód słońca] w godzinach dziesiętnych
-    const sunSchedule = [
-        [7.75, 16.0],  // Styczeń
-        [7.0,  17.0],  // Luty
-        [6.0,  18.0],  // Marzec
-        [5.5,  19.75], // Kwiecień
-        [4.75, 20.5],  // Maj
-        [4.25, 21.0],  // Czerwiec
-        [4.5,  20.75], // Lipiec
-        [5.25, 20.0],  // Sierpień
-        [6.0,  19.0],  // Wrzesień
-        [6.75, 17.75], // Październik
-        [7.0,  15.75], // Listopad
-        [7.75, 15.5]   // Grudzień
-    ];
-
-    const [sunrise, sunset] = sunSchedule[month];
-    return currentHour < sunrise || currentHour >= sunset;
+function safeStorageSet(storage, key, value) {
+    try {
+        storage.setItem(key, value);
+    } catch (_) {
+        // Ignoruj błędy dostępu do pamięci (np. restrykcyjny tryb prywatny)
+    }
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    // 1. Nagłówek
+    // 1. Nagłówek (bez zdublowanego przycisku "Start" – główna jest pod logo)
     const headerHTML = `
         <nav>
             <a href="index.html" class="logo">
@@ -35,7 +23,6 @@ document.addEventListener("DOMContentLoaded", function () {
             </a>
 
             <ul class="nav-links">
-                <li><a href="index.html"><span>Start</span></a></li>
                 <li><a href="oferta.html"><span>Oferta</span></a></li>
                 <li><a href="realizacje.html"><span>Realizacje</span></a></li>
                 <li><a href="aktualnosci.html"><span>Aktualności</span></a></li>
@@ -48,9 +35,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     <span>Zamów</span>
                 </a>
 
-                <button class="theme-toggle" type="button" onclick="toggleTheme()">
-                    <span id="themeIcon">🌙</span>
-                    <span id="themeText">Tryb Nocny</span>
+                <button class="theme-toggle" type="button" id="contrastToggle" aria-pressed="false" onclick="toggleContrast()">
+                    <span id="contrastIcon">◐</span>
+                    <span id="contrastText">Wysoki kontrast</span>
                 </button>
             </div>
         </nav>
@@ -85,7 +72,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const cookieHTML = `
         <div id="cookie-banner" class="cookie-banner">
             <div class="cookie-content">
-                <p>Ta strona demonstracyjna używa pamięci przeglądarki (localStorage/sessionStorage) do obsługi motywu i ustawień interfejsu.</p>
+                <p>Ta strona demonstracyjna używa pamięci przeglądarki (localStorage) do obsługi ustawień kontrastu i interfejsu.</p>
                 <button type="button" onclick="acceptCookies()" class="cookie-btn">Akceptuję</button>
             </div>
         </div>
@@ -101,12 +88,13 @@ document.addEventListener("DOMContentLoaded", function () {
         footerElement.innerHTML = footerHTML;
     }
 
-    if (!localStorage.getItem("cookiesAccepted")) {
+    if (!safeStorageGet(localStorage, "cookiesAccepted")) {
         document.body.insertAdjacentHTML("beforeend", cookieHTML);
     }
 
     // Podświetlenie aktywnej podstrony
-    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+    const cleanPath = window.location.pathname.replace(/\/+$/, "");
+    const currentPage = cleanPath.split("/").pop() || "index.html";
     const navLinks = document.querySelectorAll(".nav-links a");
 
     navLinks.forEach(link => {
@@ -116,22 +104,14 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Inicjalizacja motywu
-    const savedTheme = sessionStorage.getItem("theme");
-    let isDark = false;
-
-    if (savedTheme !== null) {
-        isDark = (savedTheme === "dark");
-    } else {
-        isDark = isNightTime();
-    }
-
-    applyTheme(isDark);
+    // Inicjalizacja kontrastu (domyślnie tryb normalny)
+    const savedContrast = safeStorageGet(localStorage, "highContrast") === "true";
+    applyContrast(savedContrast);
 });
 
 /* Obsługa akceptacji cookies */
 function acceptCookies() {
-    localStorage.setItem("cookiesAccepted", "true");
+    safeStorageSet(localStorage, "cookiesAccepted", "true");
     const banner = document.getElementById("cookie-banner");
     if (banner) {
         banner.style.opacity = "0";
@@ -139,36 +119,22 @@ function acceptCookies() {
     }
 }
 
-/* Przełączanie motywu */
-function toggleTheme() {
-    const isDark = !document.body.classList.contains("dark-mode");
-    sessionStorage.setItem("theme", isDark ? "dark" : "light");
-    applyTheme(isDark);
+/* Przełączanie trybu normalnego / wysokiego kontrastu */
+function toggleContrast() {
+    const isHighContrast = !document.body.classList.contains("high-contrast");
+    safeStorageSet(localStorage, "highContrast", isHighContrast ? "true" : "false");
+    applyContrast(isHighContrast);
 }
 
-function applyTheme(isDark) {
-    const icon = document.getElementById("themeIcon");
-    const text = document.getElementById("themeText");
+function applyContrast(isHighContrast) {
+    const btn = document.getElementById("contrastToggle");
+    const icon = document.getElementById("contrastIcon");
+    const text = document.getElementById("contrastText");
 
-    if (isDark) {
-        document.body.classList.add("dark-mode");
-        if (icon) icon.textContent = "☀️";
-        if (text) text.textContent = "Tryb Dzień";
-    } else {
-        document.body.classList.remove("dark-mode");
-        if (icon) icon.textContent = "🌙";
-        if (text) text.textContent = "Tryb Nocny";
-    }
+    document.body.classList.toggle("high-contrast", isHighContrast);
+    document.body.classList.remove("dark-mode");
 
-    const sliderImages = document.querySelectorAll(".slider-img");
-    sliderImages.forEach(img => {
-        const daySrc = img.getAttribute("data-day-src");
-        const nightSrc = img.getAttribute("data-night-src");
-
-        if (isDark && nightSrc) {
-            img.src = nightSrc;
-        } else if (daySrc) {
-            img.src = daySrc;
-        }
-    });
+    if (btn) btn.setAttribute("aria-pressed", String(isHighContrast));
+    if (icon) icon.textContent = isHighContrast ? "◑" : "◐";
+    if (text) text.textContent = isHighContrast ? "Tryb normalny" : "Wysoki kontrast";
 }
