@@ -29,13 +29,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 <li><a href="kontakt.html"><span>Kontakt</span></a></li>
             </ul>
 
-            <div class="header-actions" style="display: inline-flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-                <a href="kontakt.html" class="theme-toggle" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+            <div class="header-actions" style="display: inline-flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.6rem;">
+                <a href="kontakt.html" class="action-btn action-btn--primary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
                     <span>✉️</span>
                     <span>Zamów</span>
                 </a>
 
-                <button class="theme-toggle" type="button" id="contrastToggle" aria-pressed="false" onclick="toggleContrast()">
+                <button class="action-btn action-btn--secondary" type="button" id="contrastToggle" aria-pressed="false" onclick="toggleContrast()">
                     <span id="contrastIcon">◐</span>
                     <span id="contrastText">Wysoki kontrast</span>
                 </button>
